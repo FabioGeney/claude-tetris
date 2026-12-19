@@ -53,6 +53,12 @@ jobs:
                Si el issue se editó, quita con `--remove-label` los labels que ya no apliquen
                y que haya puesto la automatización; no toques labels que no sean claramente tuyos.
             4. Publica el diagnóstico general como comentario, en español, con este formato.
+               El comentario debe estar escrito en Markdown compatible con GitHub (GFM):
+               encabezados con `##`, negritas con `**`, listas con `-`, código con
+               backticks y bloques de código con ``` y lenguaje. Nada de HTML ni de
+               formato que GitHub no renderice. Para pasar el texto a `gh`, usa
+               `gh issue comment ... --body-file - <<'EOF'` (heredoc con comillas) para
+               que los saltos de línea y los backticks no se rompan en el shell.
                La primera línea debe ser exactamente `<!-- claude-issue-triage -->`.
                Si ya existe un comentario con ese marcador (ver los comentarios del issue),
                actualízalo con `gh issue comment ${{ github.event.issue.number }} --edit-last`
